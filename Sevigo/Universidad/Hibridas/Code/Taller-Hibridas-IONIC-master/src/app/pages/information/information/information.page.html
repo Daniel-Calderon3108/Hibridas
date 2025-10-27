@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card *ngIf="product" class="ion-padding product-detail-card">
+    
+    <ion-img 
+      [src]="product.imageUrl" 
+      [alt]="'Imagen de ' + product.name" 
+      class="product-image">
+    </ion-img>
+
+    <ion-card-header>
+      <div class="rating-section">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <ion-icon name="heart" color="danger" class="favorite-icon"></ion-icon>
+      </div>
+
+      <ion-card-title>{{ product.name }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      
+      <h1 class="price">${{ product.price | number:'1.2-2' }}</h1>
+      
+      <p class="description">{{ product.description }}</p>
+      
+      <hr>
+
+      <ion-button 
+        expand="block" 
+        size="large" 
+        color="primary" 
+        (click)="addToCart(product)">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Añadir al Carrito
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+  
+  <div *ngIf="!product" class="ion-padding ion-text-center">
+    <h2>Producto no encontrado</h2>
+    <ion-button routerLink="/products" fill="outline">
+      Volver al Catálogo
+    </ion-button>
+  </div>
+</ion-content>

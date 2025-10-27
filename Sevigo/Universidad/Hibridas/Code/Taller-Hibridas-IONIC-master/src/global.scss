@@ -1,0 +1,434 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/*
+    -----------------------------------------------------
+    Variables CSS Personalizadas
+    -----------------------------------------------------
+*/
+:root {
+    --primary-color: #f15429;
+    --secundary-color: #e6e6e6;
+
+    --white: #ffffff;
+    --black: #000000;
+
+    --border-radius: 25px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+// Estilos iniciales de la app
+.screen {
+    background-color: var(--black);
+    color: var(--white);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    position: relative;
+}
+
+// Icono de la app
+.app-icon {
+    width: 120px;
+    min-width: 100px;
+    aspect-ratio: 1/1;
+}
+
+// Nombre de la app
+.app-name {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bolder;
+}
+
+// Estilos header
+.header {
+    .toolbar-custom {
+        --background: var(--primary-color);
+        --color: var(--white);
+        --border-color: transparent;
+        height: 70px;
+        padding: 0 20px;
+    }
+}
+
+// Sección izquierda del header
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    // Botón hamburguesa - Solo visible en móvil
+    .btn-hamburger {
+        --color: var(--white);
+        display: none;
+
+        ion-icon {
+            font-size: 1rem;
+        }
+    }
+}
+
+// Contenedor principal del logo e información
+.container-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    // Logo en el header
+    .app-icon-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .img-logo {
+            width: 50px;
+            height: 50px;
+        }
+    }
+
+    .info-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+
+        .app-name {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+
+            .icon-location {
+                font-size: 1.4rem;
+            }            
+        }
+    }
+}
+
+// Container principal
+.container {
+    width: 100%;
+    max-width: 500px;
+    min-width: 300px;
+    margin: auto;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+
+    text-align: center;
+}
+
+// Textos
+.texts {
+    color: var(--secundary-color);
+}
+
+// Estilos para la pantalla de splash
+
+.splash-container {
+    justify-content: center;
+
+    .username {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        color: var(--primary-color);
+        font-weight: 600;
+        font-style: italic;
+    }
+}
+
+// Estilos para la pantalla de home
+.home-container .description {
+    margin: 30px 0;
+}
+
+// Estilos para la pantalla de login
+form {
+    width: 100%;
+}
+
+.register label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+
+    font-size: .8rem;
+}
+
+.input-container {
+
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+
+    input {
+        width: 100%;
+        height: 30px;
+        border: none;
+        border-radius: var(--border-radius);
+        padding: 2px 10px;
+        color: var(--black);
+
+        &.error {
+            border: 2px solid var(--primary-color);
+            outline: var(--primary-color);
+        }
+    }
+}
+
+p.error {
+    color: var(--primary-color);
+    margin-top: -15px;
+    text-align: right;
+    font-size: .8rem;
+}
+
+.icon {
+    width: 30px;
+    aspect-ratio: 1/1;
+}
+
+// Header
+.header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+}
+
+.link-register {
+    span {
+        cursor: text;
+        color: var(--white);
+    }
+}
+
+// Boton
+.btn {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    font-weight: 500;
+    font-size: 1.2rem;
+    transition: all .5s ease;
+    margin: 15px 0;
+
+    &:hover:not(:disabled) {
+        background-color: var(--primary-color);
+        color: var(--white);
+        cursor: pointer;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+}
+
+.btn-google {
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+// Link
+.link {
+    width: max-content;
+    margin: auto;
+    color: var(--primary-color);
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+// Animaciones
+.pulse {
+    animation: pulse 1.5s infinite;
+}
+
+i.link {
+    font-style: normal;
+}
+
+// Estilos Página de perfil
+
+.home-container {
+    max-width: 1000px;
+}
+
+.user-card {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    h1 {
+        text-transform: capitalize;
+        margin: 0;
+        padding: 0;
+    }
+
+    .user-info {
+        width: 100%;
+        border-top: 2px solid var(--white);
+        border-bottom: 2px solid var(--white);
+        padding: 25px 15px;
+
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        position: relative;
+
+        &::after {
+            content: "";
+            width: 200px;
+            height: 4px;
+            background-color: var(--primary-color);
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        figure {
+            width: 100px;
+            height: 100px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--secundary-color);
+            cursor: pointer;
+
+            p {
+                font-size: 2rem;
+                color: var(--black);
+                font-weight: 500;
+            }
+
+            &:hover {
+                animation: pulse 1.5s infinite;
+            }
+        }
+
+        .info-user {
+            flex-grow: 1;
+
+            display: flex;
+            gap: 1.5rem;
+            padding: 10px;
+            border-left: 2px solid var(--white);
+
+            text-align: left;
+
+            h2 {
+                font-size: 1rem;
+                color: var(--primary-color);
+            }
+
+            p {
+                font-size: .8rem;
+            }
+        }
+
+    }
+
+    .description-user p {
+        font-size: .9rem;
+    }
+}
+
+// Media Queries
+@media screen and (max-width: 600px) {
+    .user-card .user-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        .info-user {
+            width: 100%;
+            justify-content: center;
+
+            border-left: none;
+            border-top: 2px solid var(--white);
+            padding-top: 15px;
+            gap: 0.5rem;
+        }
+    }
+}
+
+// Animaciones
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
